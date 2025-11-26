@@ -103,7 +103,7 @@ async def get_space_messages(space_name: str,
     
     return await list_space_messages(space_name, start_datetime, end_datetime)
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description='MCP Server with Google Chat Authentication')
     parser.add_argument('-local-auth', action='store_true', help='Run the local authentication server')
     parser.add_argument('--host', default='localhost', help='Host to bind the server to (default: localhost)')
@@ -128,3 +128,6 @@ if __name__ == "__main__":
         run_auth_server(port=args.port, host=args.host)
     else:
         mcp.run()
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,5 @@
 [project]
-name = "mcp-gcp-chat-py"
+name = "iflow-mcp_google-chat-mcp-server"
 version = "0.1.0"
 description = ""
 authors = [
@@ -8,8 +8,19 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "fastmcp (>=0.4.1,<0.5.0)"
+    "fastmcp>=0.1.0",
+    "httpx>=0.24.0",
+    "google-api-core>=2.11.0",
+    "google-api-python-client>=2.0.0",
+    "google-auth>=2.22.0",
+    "google-auth-httplib2>=0.1.0",
+    "google-auth-oauthlib>=1.0.0",
+    "fastapi>=0.68.0",
+    "uvicorn>=0.15.0"
 ]
+
+[project.scripts]
+google-chat-mcp-server = "server:main"
 
 [tool.poetry]
 packages = [{include = "mcp_gcp_chat_py", from = "src"}]
